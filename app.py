@@ -25,6 +25,24 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 DUPLICATE_EMAIL_ERROR = "An account with that email already exists."
 LOGIN_ERROR = "Invalid email or password."
 
+# Static profile data for Step 4 — replaced by DB queries in Step 5.
+PROFILE_USER = {
+    "name": "Demo User",
+    "email": "demo@spendly.com",
+    "member_since": "January 2026",
+}
+
+PROFILE_TRANSACTIONS = [
+    {"date": "2026-11-22", "description": "Lunch out", "category": "Food", "amount": 280.00},
+    {"date": "2026-11-18", "description": None, "category": "Other", "amount": 200.00},
+    {"date": "2026-11-14", "description": "New shoes", "category": "Shopping", "amount": 2499.00},
+    {"date": "2026-11-11", "description": "Movie tickets", "category": "Entertainment", "amount": 350.00},
+    {"date": "2026-11-08", "description": "Pharmacy", "category": "Health", "amount": 600.00},
+    {"date": "2026-11-05", "description": "Electricity bill", "category": "Bills", "amount": 1850.00},
+    {"date": "2026-11-03", "description": "Auto fare", "category": "Transport", "amount": 120.00},
+    {"date": "2026-11-01", "description": "Groceries", "category": "Food", "amount": 450.00},
+]
+
 with app.app_context():
     init_db()
     seed_db()
@@ -55,8 +73,30 @@ def validate_registration(name, email, password):
     return None
 
 
+def get_initials(name):
+    """Return up to two uppercase initials from a display name."""
+    return "".join(part[0] for part in name.split()[:2]).upper()
+
+
+def build_category_breakdown(transactions, total):
+    """Sum amounts per category, sorted highest first, with % of total."""
+    totals = {}
+    for txn in transactions:
+        totals[txn["category"]] = totals.get(txn["category"], 0) + txn["amount"]
+    return [
+        {
+            "name": name,
+            "amount": amount,
+            "pct": round(amount / total * 100) if total else 0,
+        }
+        for name, amount in sorted(
+            totals.items(), key=lambda item: item[1], reverse=True
+        )
+    ]
+
+
 # ------------------------------------------------------------------ #
-# Routes                                                              #
+# Routes                                                            #
 # ------------------------------------------------------------------ #
 
 @app.route("/")
@@ -96,7 +136,7 @@ def register():
 def login():
     if request.method == "GET":
         if session.get("user_id") is not None:
-            return redirect(url_for("landing"))
+            return redirect(url_for("profile"))
         return render_template("login.html")
 
     email = request.form.get("email", "").strip().lower()
@@ -109,7 +149,7 @@ def login():
     session.clear()
     session["user_id"] = user["id"]
     session["user_name"] = user["name"]
-    return redirect(url_for("landing"))
+    return redirect(url_for("profile"))
 
 
 @app.route("/logout")
@@ -129,13 +169,29 @@ def privacy():
     return render_template("privacy.html")
 
 
+@app.route("/profile")
+def profile():
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+
+    total = sum(txn["amount"] for txn in PROFILE_TRANSACTIONS)
+    breakdown = build_category_breakdown(PROFILE_TRANSACTIONS, total)
+    return render_template(
+        "profile.html",
+        user={**PROFILE_USER, "initials": get_initials(PROFILE_USER["name"])},
+        stats={
+            "total": total,
+            "count": len(PROFILE_TRANSACTIONS),
+            "top_category": breakdown[0]["name"] if breakdown else "—",
+        },
+        transactions=PROFILE_TRANSACTIONS,
+        breakdown=breakdown,
+    )
+
+
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #
-
-@app.route("/profile")
-def profile():
-    return "Profile page — coming in Step 4"
 
 
 @app.route("/expenses/add")
