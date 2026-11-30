@@ -1,0 +1,259 @@
+/* ------------------------------------------------------------------ */
+/* Profile page — tokens only, no hex values                           */
+/* ------------------------------------------------------------------ */
+
+.profile-page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 48px 32px;
+    display: grid;
+    gap: 24px;
+}
+
+.profile-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06);
+}
+
+.profile-num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.profile-section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 16px;
+}
+
+/* User card --------------------------------------------------------- */
+
+.profile-user {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.profile-avatar {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+}
+
+.profile-name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.profile-email { color: var(--ink-soft); }
+
+.profile-since {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+}
+
+/* Summary stats ----------------------------------------------------- */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.profile-stat-label {
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.profile-stat-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--ink);
+    text-align: left;
+}
+
+/* Two-column area --------------------------------------------------- */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Transaction table ------------------------------------------------- */
+
+.profile-table-wrap { overflow-x: auto; }
+
+.profile-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.profile-table th {
+    text-align: left;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-table th.profile-num { text-align: right; }
+
+.profile-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--ink-soft);
+}
+
+.profile-table td.profile-num {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.profile-table tbody tr:last-child td { border-bottom: 0; }
+
+.profile-txn-row { transition: background 0.15s; }
+.profile-txn-row:hover { background: var(--paper); }
+
+.profile-date {
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Category badges --------------------------------------------------- */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: var(--border-soft);
+    white-space: nowrap;
+}
+
+.badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge-food { background: var(--cat-food-light); }
+.badge-food::before { background: var(--cat-food); }
+.badge-transport { background: var(--cat-transport-light); }
+.badge-transport::before { background: var(--cat-transport); }
+.badge-bills { background: var(--cat-bills-light); }
+.badge-bills::before { background: var(--cat-bills); }
+.badge-health { background: var(--cat-health-light); }
+.badge-health::before { background: var(--cat-health); }
+.badge-entertainment { background: var(--cat-entertainment-light); }
+.badge-entertainment::before { background: var(--cat-entertainment); }
+.badge-shopping { background: var(--cat-shopping-light); }
+.badge-shopping::before { background: var(--cat-shopping); }
+.badge-other { background: var(--cat-other-light); }
+.badge-other::before { background: var(--cat-other); }
+
+/* Category breakdown ------------------------------------------------ */
+
+.profile-cat-list {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+}
+
+.profile-cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+}
+
+.profile-cat-name {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.profile-cat-amt { color: var(--ink-muted); }
+
+.profile-bar {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--border-soft);
+    overflow: hidden;
+}
+
+/* Keep -webkit- and -moz- selectors in separate rules: a browser drops
+   any rule containing a pseudo-element it does not recognise. */
+.profile-bar::-webkit-progress-bar { background: var(--border-soft); border-radius: 999px; }
+.profile-bar::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+.profile-bar::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+
+.profile-bar-food::-webkit-progress-value { background: var(--cat-food); }
+.profile-bar-food::-moz-progress-bar { background: var(--cat-food); }
+.profile-bar-transport::-webkit-progress-value { background: var(--cat-transport); }
+.profile-bar-transport::-moz-progress-bar { background: var(--cat-transport); }
+.profile-bar-bills::-webkit-progress-value { background: var(--cat-bills); }
+.profile-bar-bills::-moz-progress-bar { background: var(--cat-bills); }
+.profile-bar-health::-webkit-progress-value { background: var(--cat-health); }
+.profile-bar-health::-moz-progress-bar { background: var(--cat-health); }
+.profile-bar-entertainment::-webkit-progress-value { background: var(--cat-entertainment); }
+.profile-bar-entertainment::-moz-progress-bar { background: var(--cat-entertainment); }
+.profile-bar-shopping::-webkit-progress-value { background: var(--cat-shopping); }
+.profile-bar-shopping::-moz-progress-bar { background: var(--cat-shopping); }
+.profile-bar-other::-webkit-progress-value { background: var(--cat-other); }
+.profile-bar-other::-moz-progress-bar { background: var(--cat-other); }
+
+/* Responsive -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .profile-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .profile-page { padding: 32px 16px; }
+    .profile-stats { grid-template-columns: 1fr; }
+    .profile-user {
+        flex-direction: column;
+        text-align: center;
+    }
+}

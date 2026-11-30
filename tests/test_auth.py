@@ -37,7 +37,7 @@ def test_get_login_renders_form_logged_out(client):
 def test_demo_login_redirects_and_sets_session(client, db_conn):
     resp = login(client)
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
+    assert resp.headers["Location"].endswith("/profile")
 
     demo_id = db_conn.execute(
         "SELECT id FROM users WHERE email = ?", (DEMO["email"],)
@@ -51,7 +51,7 @@ def test_demo_login_redirects_and_sets_session(client, db_conn):
 def test_login_normalises_email(client, email):
     resp = login(client, email=email)
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
+    assert resp.headers["Location"].endswith("/profile")
     assert "user_id" in session_data(client)
 
 
@@ -62,7 +62,7 @@ def test_registered_user_can_log_in(client):
         data={"email": NEW_USER["email"], "password": NEW_USER["password"]},
     )
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
+    assert resp.headers["Location"].endswith("/profile")
     assert session_data(client)["user_name"] == NEW_USER["name"]
 
 
@@ -93,13 +93,13 @@ def test_failed_login_repopulates_email_not_password(client):
     assert "wrongpass99" not in html
 
 
-def test_get_login_while_logged_in_redirects_to_landing(client):
+def test_get_login_while_logged_in_redirects_to_profile(client):
     with client.session_transaction() as sess:
         sess["user_id"] = 1
         sess["user_name"] = "Demo User"
     resp = client.get("/login")
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
+    assert resp.headers["Location"].endswith("/profile")
 
 
 def test_login_clears_previous_session(client):
@@ -190,12 +190,7 @@ def test_logout_is_not_stub(client):
     assert "coming in Step 3" not in resp.get_data(as_text=True)
 
 
-def test_profile_still_stub(client):
-    resp = client.get("/profile")
-    assert "coming in Step 4" in resp.get_data(as_text=True)
-
-
-@pytest.mark.parametrize("template", ["login.html", "base.html"])
+@pytest.mark.parametrize("template", ["login.html", "base.html", "profile.html"])
 def test_no_hardcoded_internal_urls(template):
     with open(os.path.join(TEMPLATES_DIR, template), encoding="utf-8") as f:
         source = f.read()

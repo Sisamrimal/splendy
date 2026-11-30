@@ -20,6 +20,22 @@
     --border: #e4e1da;
     --border-soft: #eeebe4;
 
+    /* Category palette — colour + light tint per expense category */
+    --cat-food: #2f7a4f;
+    --cat-food-light: #e6f2ea;
+    --cat-transport: #5b7fa6;
+    --cat-transport-light: #e8eef5;
+    --cat-bills: var(--accent-2);
+    --cat-bills-light: var(--accent-2-light);
+    --cat-health: #2a8a8a;
+    --cat-health-light: #e3f3f3;
+    --cat-entertainment: #8b5e83;
+    --cat-entertainment-light: #f3eaf1;
+    --cat-shopping: #b0506e;
+    --cat-shopping-light: #f7e6ec;
+    --cat-other: var(--ink-muted);
+    --cat-other-light: var(--border-soft);
+
     --font-display: 'DM Serif Display', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
 
@@ -103,6 +119,7 @@ a { color: inherit; text-decoration: none; }
 
 .nav-links a { color: var(--ink-muted); transition: color 0.2s; }
 .nav-links a:hover { color: var(--ink); }
+.nav-links a.is-active { color: var(--ink); font-weight: 500; }
 
 .nav-cta {
     background: var(--ink) !important;
